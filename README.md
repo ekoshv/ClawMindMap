@@ -156,23 +156,6 @@ npm test
 ### Graph Overview
 ![Graph Overview](./docs/screenshots/overview-graph.png)
 
-### Reset/Starter State
-![Reset Starter View](./docs/screenshots/reset-starter-view.png)
-
-### Visual Relation Links
-![Relation Links](./docs/screenshots/relation-links.png)
-
-### Backlinks Explorer
-![Backlinks Panel](./docs/screenshots/backlinks-panel.png)
-
-## QA Artifacts
-- Existing: `artifacts/qa/*`
-- Phase 1: `artifacts/qa/phase1/`
-- Phase 2: `artifacts/qa/phase2/`
-- Phase 4 links: `artifacts/qa/phase4-links/`
-  - `links-hidden.png`
-  - `links-visible.png`
-  - `links-selected-highlight.png`
 
 ## Quick Start
 
