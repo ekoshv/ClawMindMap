@@ -13,7 +13,7 @@ ClawMindMap is designed as a **shared thinking space** between an OpenClaw user 
 - Backend: FastAPI + SQLite
 - Tests: Vitest (unit + smoke), Pytest (API)
 
-## Phase 1 Features (TheBrain-style)
+## Phase 1 Features (focus-based graph navigation)
 - Starter graph visible at first load (`EkoBrain` + 4 branches and children)
 - **Focus Mode ON/OFF**
   - Centers selected node in focus mode
@@ -73,7 +73,7 @@ ClawMindMap is designed as a **shared thinking space** between an OpenClaw user 
   - Payload extended with `meta: { history: TimelineEvent[], snapshots: Snapshot[] }`.
   - Legacy payloads without `meta` still load and are normalized to empty arrays.
 
-## Phase 4 Features (TheBrain-style visual relation links)
+## Phase 4 Features (visual relation links)
 - **Relation links overlay on map canvas**
   - Cross-relations are rendered as subtle SVG curves over the graph canvas.
   - Inbound vs outbound links use distinct low-opacity colors.
