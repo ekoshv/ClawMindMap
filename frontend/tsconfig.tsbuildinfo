@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/main.tsx","./src/components/MindMapCanvas.tsx","./src/lib/api.ts","./src/lib/map.ts","./src/lib/notes.ts","./tests/e2e.smoke.test.tsx","./tests/map.test.ts","./tests/setup.ts"],"version":"5.9.3"}
