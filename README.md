@@ -86,7 +86,21 @@ ClawMindMap is designed as a **shared thinking space** between an OpenClaw user 
   - `Link intensity` preset (`Light`, `Medium`) to tune visibility.
 
 ## Run
-### Backend
+### Docker (recommended)
+```bash
+docker compose up -d --build
+```
+
+App: `http://127.0.0.1:8090`
+API health: `http://127.0.0.1:8090/api/health`
+
+Stop:
+```bash
+docker compose down
+```
+
+### Local Dev (without Docker)
+#### Backend
 ```bash
 cd backend
 python3.12 -m venv ../.venv
@@ -95,7 +109,7 @@ pip install -r requirements.txt
 uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-### Frontend
+#### Frontend
 ```bash
 cd frontend
 npm install

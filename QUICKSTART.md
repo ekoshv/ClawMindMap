@@ -31,6 +31,28 @@ cd ClawMindMap
 
 ---
 
+## 1.5) Fast path with Docker (recommended)
+
+If you have Docker, this is the easiest way:
+
+```bash
+docker compose up -d --build
+```
+
+Open:
+- `http://127.0.0.1:8090`
+
+Health:
+- `http://127.0.0.1:8090/api/health`
+
+Stop:
+
+```bash
+docker compose down
+```
+
+---
+
 ## 2) Backend setup
 
 From repo root:
