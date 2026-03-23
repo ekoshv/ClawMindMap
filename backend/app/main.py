@@ -21,6 +21,9 @@ Base.metadata.create_all(bind=engine)
 app = FastAPI(title="EkoBrain API")
 
 WINDOWS_DRIVE_RE = re.compile(r"^([a-zA-Z]):[\\/](.*)$")
+DEFAULT_ALLOWED_FILE_DIRS = [
+    "/home/ekoshv/.openclaw/workspace/projects/ekobrain-collab",
+]
 
 
 def normalize_file_path(raw: str) -> Path:
@@ -35,6 +38,30 @@ def normalize_file_path(raw: str) -> Path:
         path = f"/mnt/{drive}/{rest}"
 
     return Path(path).expanduser().resolve()
+
+
+def allowed_roots() -> list[Path]:
+    raw = os.getenv("EKOBRAIN_ALLOWED_FILE_DIRS", "").strip()
+    roots = [p.strip() for p in raw.split(",") if p.strip()] if raw else DEFAULT_ALLOWED_FILE_DIRS
+    out: list[Path] = []
+    for root in roots:
+        try:
+            rp = Path(root).expanduser().resolve()
+            if rp.exists() and rp.is_dir():
+                out.append(rp)
+        except Exception:
+            continue
+    return out
+
+
+def is_under_allowed_root(file_path: Path) -> bool:
+    for root in allowed_roots():
+        try:
+            file_path.relative_to(root)
+            return True
+        except ValueError:
+            continue
+    return False
 
 
 class MapPayload(BaseModel):
@@ -113,6 +140,9 @@ def get_file(path: str = Query(..., description='Absolute file path or file:// p
     file_path = normalize_file_path(path)
     if not file_path.exists() or not file_path.is_file():
         raise HTTPException(status_code=404, detail='File not found')
+
+    if not is_under_allowed_root(file_path):
+        raise HTTPException(status_code=403, detail='Access denied for requested file path')
 
     filename = file_path.name
     media_type = None
